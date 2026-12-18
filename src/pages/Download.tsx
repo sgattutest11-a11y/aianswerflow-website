@@ -33,7 +33,7 @@ export function Download() {
                 <p className="muted-text">On Windows, save and run the installer.</p>
               </div>
               <div className="smartscreen-note">
-                <p className="muted-text">
+                <p className="smartscreen-note__text">
                   <strong>Windows SmartScreen notice:</strong> This installer is not code-signed yet
                   (certification in progress). If you downloaded it from aianswerflow.com, click{' '}
                   <strong>More info</strong> → <strong>Run anyway</strong>.

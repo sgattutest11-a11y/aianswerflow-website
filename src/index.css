@@ -1015,3 +1015,18 @@ ol {
 .download-card .smartscreen-note__image {
   max-width: 320px;
 }
+
+.smartscreen-note__text {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fde68a;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.smartscreen-note__text strong {
+  color: #fff7d6;
+}
