@@ -24,7 +24,7 @@ export function ScreenshotGallery() {
             <img src={heroImage} alt="AI Answerflow desktop preview" />
           </article>
 
-          <article className="card screenshot-card screenshot-card--large">
+          <article className="card screenshot-card">
             <div className="screenshot-card__header">
               <PanelsTopLeft size={18} />
               <span>Live interview assistant</span>
