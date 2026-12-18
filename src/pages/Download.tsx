@@ -34,9 +34,14 @@ export function Download() {
               </div>
               <div className="smartscreen-note">
                 <p className="smartscreen-note__text">
-                  <strong>Windows SmartScreen notice:</strong> This installer is not code-signed yet
-                  (certification in progress). If you downloaded it from aianswerflow.com, click{' '}
-                  <strong>More info</strong> → <strong>Run anyway</strong>.
+                  <strong>You may see this message before installing (certification in progress):</strong>
+                  <br />
+                  “Windows protected your PC. Microsoft Defender SmartScreen prevented an unrecognized
+                  app from starting. Running this app might put your PC at risk.”
+                  <br />
+                  Our software is not code-signed/certified yet. If you downloaded it from
+                  aianswerflow.com, click <strong>More info</strong> → <strong>Run anyway</strong> to
+                  continue.
                 </p>
               </div>
             </div>
