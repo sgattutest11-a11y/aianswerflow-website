@@ -39,9 +39,9 @@ export function Download() {
                   “Windows protected your PC. Microsoft Defender SmartScreen prevented an unrecognized
                   app from starting. Running this app might put your PC at risk.”
                   <br />
-                  Our software is not code-signed/certified yet. If you downloaded it from
-                  aianswerflow.com, click <strong>More info</strong> → <strong>Run anyway</strong> to
-                  continue.
+                  <strong>No risk when downloaded from aianswerflow.com</strong> (certification in
+                  progress). Our software is not code-signed/certified yet. Click{' '}
+                  <strong>More info</strong> → <strong>Run anyway</strong> to continue.
                 </p>
               </div>
             </div>
