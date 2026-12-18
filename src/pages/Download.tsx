@@ -32,12 +32,19 @@ export function Download() {
                 </a>
                 <p className="muted-text">On Windows, save and run the installer.</p>
               </div>
-              <img
-                className="smartscreen-note__image"
-                src="/smartscreen-run-anyway.png"
-                alt="Windows SmartScreen: click More info, then Run anyway"
-                loading="lazy"
-              />
+              <div className="smartscreen-note">
+                <p className="muted-text">
+                  <strong>Windows SmartScreen notice:</strong> This installer is not code-signed yet
+                  (certification in progress). If you downloaded it from aianswerflow.com, click{' '}
+                  <strong>More info</strong> → <strong>Run anyway</strong>.
+                </p>
+                <img
+                  className="smartscreen-note__image"
+                  src="/smartscreen-run-anyway.png"
+                  alt="Windows SmartScreen: click More info, then Run anyway"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </article>
 
