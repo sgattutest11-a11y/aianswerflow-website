@@ -38,12 +38,6 @@ export function Download() {
                   (certification in progress). If you downloaded it from aianswerflow.com, click{' '}
                   <strong>More info</strong> → <strong>Run anyway</strong>.
                 </p>
-                <img
-                  className="smartscreen-note__image"
-                  src="/smartscreen-run-anyway.png"
-                  alt="Windows SmartScreen: click More info, then Run anyway"
-                  loading="lazy"
-                />
               </div>
             </div>
           </article>
