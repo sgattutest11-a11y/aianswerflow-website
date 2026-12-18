@@ -17,20 +17,28 @@ export function Download() {
 
       <section className="section section--tight-top">
         <div className="container card-grid card-grid--two">
-          <article className="card info-card">
+          <article className="card info-card download-card">
             <span className="pill">Windows</span>
             <h2>Download Latest</h2>
             <p>Ai AnswerFlow Setup 1.0.0 (Windows, ~205 MB)</p>
-            <a
-              className="button button--primary"
-              href={DOWNLOAD_URL}
-              download="Ai-AnswerFlow-Setup-1.0.0.exe"
-            >
-              Download Latest
-            </a>
-            <p className="muted-text">
-              On Windows, save and run the installer.
-            </p>
+            <div className="download-card__row">
+              <div className="download-card__action">
+                <a
+                  className="button button--primary"
+                  href={DOWNLOAD_URL}
+                  download="Ai-AnswerFlow-Setup-1.0.0.exe"
+                >
+                  Download Latest
+                </a>
+                <p className="muted-text">On Windows, save and run the installer.</p>
+              </div>
+              <img
+                className="smartscreen-note__image"
+                src="/smartscreen-run-anyway.png"
+                alt="Windows SmartScreen: click More info, then Run anyway"
+                loading="lazy"
+              />
+            </div>
           </article>
 
           <article className="card info-card">
