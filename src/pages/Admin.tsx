@@ -66,6 +66,13 @@ type TransactionsResponse = {
   transactions: AdminTransaction[]
 }
 
+type DeleteUserDataResponse = {
+  success: boolean
+  deletedUsers: number
+  deletedTransactions: number
+  keptAdmins: number
+}
+
 const API_BASE_URL = String(import.meta.env.VITE_API_BASE_URL || 'https://api.aianswerflow.com/api').replace(/\/+$/, '')
 const ADMIN_TOKEN_KEY = 'answerflow_admin_token'
 const GOOGLE_USER_PARAM = 'user'
@@ -148,6 +155,10 @@ export function Admin() {
   const [recentTransactions, setRecentTransactions] = useState<AdminTransaction[]>([])
   const [listError, setListError] = useState('')
   const [detailError, setDetailError] = useState('')
+  const [deleteConfirmation, setDeleteConfirmation] = useState('')
+  const [deleteMessage, setDeleteMessage] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const [isDeletingData, setIsDeletingData] = useState(false)
 
   const clearSession = useCallback((message = '') => {
     const cleanUrl = `${window.location.origin}${ADMIN_ROUTE_PATH}`
@@ -160,6 +171,9 @@ export function Admin() {
     setSelectedUser(null)
     setSelectedTransactions([])
     setRecentTransactions([])
+    setDeleteConfirmation('')
+    setDeleteMessage('')
+    setDeleteError('')
     setAuthError(message)
   }, [])
 
@@ -293,6 +307,51 @@ export function Admin() {
       setIsRefreshing(false)
     }
   }, [clearSession, loadRecentTransactions, loadUsers, sessionUser, token])
+
+  const deleteUserData = useCallback(async (keepAdmins: boolean) => {
+    const expected = keepAdmins ? 'DELETE USERS' : 'DELETE EVERYTHING'
+    const typed = deleteConfirmation.trim().toUpperCase()
+
+    setDeleteError('')
+    setDeleteMessage('')
+
+    if (typed !== expected) {
+      setDeleteError(`Type ${expected} to confirm.`)
+      return
+    }
+
+    const message = keepAdmins
+      ? 'Delete all non-admin users and their transactions? Admin accounts will be kept.'
+      : 'Delete every user and transaction, including admins? You will need to sign in again.'
+    if (!window.confirm(message)) return
+
+    setIsDeletingData(true)
+
+    try {
+      const data = await requestJson<DeleteUserDataResponse>(
+        '/admin/delete-user-data',
+        {
+          method: 'POST',
+          body: JSON.stringify({ keepAdmins, confirmation: typed })
+        },
+        token
+      )
+
+      const result = `Deleted ${data.deletedUsers} users and ${data.deletedTransactions} transactions.`
+      setDeleteMessage(result)
+      setDeleteConfirmation('')
+      await refreshDashboard()
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Failed to delete user data'
+      if (errorMessage === 'Invalid token') {
+        clearSession('Admin session expired. Please sign in again.')
+      } else {
+        setDeleteError(errorMessage)
+      }
+    } finally {
+      setIsDeletingData(false)
+    }
+  }, [clearSession, deleteConfirmation, refreshDashboard, token])
 
   useEffect(() => {
     if (!sessionUser) return
@@ -688,6 +747,44 @@ export function Admin() {
               ))
             )}
           </div>
+        </div>
+
+        <div className="admin-panel card admin-panel--danger">
+          <div className="admin-panel__header">
+            <div>
+              <h2>Danger zone</h2>
+              <p>Delete user accounts and payment history. This cannot be undone.</p>
+            </div>
+          </div>
+
+          <div className="admin-filterbar">
+            <input
+              className="admin-input"
+              value={deleteConfirmation}
+              onChange={(event) => setDeleteConfirmation(event.target.value)}
+              placeholder="Type DELETE USERS"
+              aria-label="Deletion confirmation phrase"
+            />
+            <button
+              className="button button--danger"
+              type="button"
+              disabled={isDeletingData}
+              onClick={() => void deleteUserData(true)}
+            >
+              {isDeletingData ? 'Deleting...' : 'Delete non-admin users'}
+            </button>
+            <button
+              className="button button--danger"
+              type="button"
+              disabled={isDeletingData}
+              onClick={() => void deleteUserData(false)}
+            >
+              Delete everything
+            </button>
+          </div>
+
+          {deleteMessage ? <p className="admin-message admin-message--success">{deleteMessage}</p> : null}
+          {deleteError ? <p className="admin-message admin-message--error">{deleteError}</p> : null}
         </div>
       </div>
     </section>
